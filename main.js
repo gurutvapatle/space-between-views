@@ -3,7 +3,7 @@
 /* Placeholders: replace before publishing. */
 const REQUEST_EMAIL = 'gurutvac@iisc.ac.in';
 /* every data request is copied to these co-authors (user, 2026-12-07) */
-const REQUEST_CC = 'rajivs@iisc.ac.in,aayushb@4dee.ai,ab.nsit@gmail.com';
+const REQUEST_CC = 'rajivs@iisc.ac.in,aayushb@4dee.ai';
 const PROJECT_TAG = '[Space between Views]';
 /* released folder and zip name of a scene: its name in the paper, '_' for spaces (user, 2026-12-01), e.g. Staircase_Lounge */
 const sceneFolder = s => s.name.replace(/ /g, '_');
