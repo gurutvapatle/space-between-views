@@ -2,6 +2,8 @@
 
 /* Placeholders: replace before publishing. */
 const REQUEST_EMAIL = 'gurutvac@iisc.ac.in';
+/* every data request is copied to these co-authors (user, 2026-12-07) */
+const REQUEST_CC = 'rajivs@iisc.ac.in,aayushb@4dee.ai,ab.nsit@gmail.com';
 const PROJECT_TAG = '[Space between Views]';
 /* released folder and zip name of a scene: its name in the paper, '_' for spaces (user, 2026-12-01), e.g. Staircase_Lounge */
 const sceneFolder = s => s.name.replace(/ /g, '_');
@@ -1124,12 +1126,12 @@ function initRequestForm() {
   };
   f.querySelectorAll('[data-via]').forEach(b => b.addEventListener('click', () => {
     if (!f.reportValidity()) return;
-    const { subject, body } = compose(), to = REQUEST_EMAIL, e = encodeURIComponent;
+    const { subject, body } = compose(), to = REQUEST_EMAIL, cc = REQUEST_CC, e = encodeURIComponent;
     const via = b.dataset.via;
-    if (via === 'mailto') location.href = `mailto:${to}?subject=${e(subject)}&body=${e(body)}`;
-    else if (via === 'gmail') window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${e(to)}&su=${e(subject)}&body=${e(body)}`, '_blank', 'noopener');
-    else if (via === 'outlook') window.open(`https://outlook.office.com/mail/deeplink/compose?to=${e(to)}&subject=${e(subject)}&body=${e(body)}`, '_blank', 'noopener');
-    else copyText(`To: ${to}\nSubject: ${subject}\n\n${body}`)
+    if (via === 'mailto') location.href = `mailto:${to}?cc=${e(cc)}&subject=${e(subject)}&body=${e(body)}`;
+    else if (via === 'gmail') window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${e(to)}&cc=${e(cc)}&su=${e(subject)}&body=${e(body)}`, '_blank', 'noopener');
+    else if (via === 'outlook') window.open(`https://outlook.office.com/mail/deeplink/compose?to=${e(to)}&cc=${e(cc)}&subject=${e(subject)}&body=${e(body)}`, '_blank', 'noopener');
+    else copyText(`To: ${to}\nCc: ${cc.replace(/,/g, ', ')}\nSubject: ${subject}\n\n${body}`)
       .then(() => toast(`Request copied: paste it into an e-mail to ${to}`), () => toast(`Copy failed: please e-mail ${to}`));
   }));
   f.addEventListener('submit', ev => ev.preventDefault());   // Enter in a field must not reload the page
